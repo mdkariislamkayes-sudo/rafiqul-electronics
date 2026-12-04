@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title id="page-title">Rafiqul Electronics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         * {
             box-sizing: border-box;
@@ -114,8 +115,7 @@
             width: 38px;
             height: 38px;
             border-radius: 8px;
-            font-size: 20px;
-            font-weight: 700;
+            font-size: 18px;
             cursor: pointer;
             align-items: center;
             justify-content: center;
@@ -225,6 +225,12 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .service-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(22, 82, 240, 0.12);
         }
         .service-icon {
             width: 48px;
@@ -361,6 +367,7 @@
         }
         .feature-icon {
             font-size: 22px;
+            color: #ffb703;
         }
         .feature-label {
             font-size: 12px;
@@ -455,6 +462,90 @@
             font-size: 13px;
             font-weight: 700;
             cursor: pointer;
+        }
+
+        /* পপআপ মডাল (সার্ভিস ও কল সিলেকশন) */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(6, 22, 54, 0.65);
+            z-index: 500;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-backdrop.active {
+            display: flex;
+        }
+        .modal-card {
+            background: #ffffff;
+            border-radius: 16px;
+            max-width: 480px;
+            width: 100%;
+            padding: 24px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+            position: relative;
+        }
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: #f0f4fa;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+            color: #0b1c3d;
+        }
+        .modal-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #0b2d6b;
+            margin-bottom: 10px;
+            padding-right: 30px;
+        }
+        .modal-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .cat-chip {
+            background: #e6efff;
+            color: #0b2d6b;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 14px;
+        }
+        .modal-desc {
+            font-size: 14px;
+            color: #2b3b57;
+            margin-bottom: 16px;
+        }
+        .call-choice-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .call-choice-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            background: #0b2d6b;
+            color: #ffffff;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+        .call-choice-btn:hover {
+            background: #1652f0;
         }
 
         /* মোবাইল বটম নেভিগেশন */
@@ -580,8 +671,8 @@
 
     <!-- টপ বার -->
     <div class="top-bar">
-        <div id="top-address">📍 Boro Deora, Fakir Market, In front of Jaban School, Tongi, Gazipur</div>
-        <div id="top-contact">✉️ mdrofiqulelectroncs@gmail.com &nbsp;|&nbsp; 📞 01913-762340 | 01716-930490</div>
+        <div id="top-address"><i class="fa-solid fa-location-dot"></i> Boro Deora, Fakir Market, In front of Jaban School, Tongi, Gazipur</div>
+        <div id="top-contact"><i class="fa-solid fa-envelope"></i> mdrofiqulelectroncs@gmail.com &nbsp;|&nbsp; <i class="fa-solid fa-phone"></i> 01913-762340 | 01716-930490</div>
     </div>
 
     <!-- নেভিগেশন বার -->
@@ -592,35 +683,37 @@
         </div>
 
         <ul class="nav-links">
-            <li><a href="#hero" class="active-pill" id="nav-home">🏠 Home</a></li>
+            <li><a href="#hero" class="active-pill" id="nav-home"><i class="fa-solid fa-house"></i> Home</a></li>
             <li><a href="#services" id="nav-services">Services</a></li>
             <li><a href="#about" id="nav-about">About</a></li>
             <li><a href="#feedback" id="nav-contact">Contact</a></li>
         </ul>
 
         <div class="nav-actions">
-            <button type="button" class="lang-btn" id="langToggleBtn" onclick="toggleLanguage()">🌐 বাংলা</button>
-            <button type="button" class="support-btn" id="support-btn" onclick="scrollToContact()">🎧 Get Support</button>
+            <button type="button" class="lang-btn" id="langToggleBtn" onclick="toggleLanguage()"><i class="fa-solid fa-globe"></i> বাংলা</button>
+            <button type="button" class="support-btn" id="support-btn" onclick="openCallModal()"><i class="fa-solid fa-headset"></i> Get Support</button>
         </div>
 
-        <button type="button" class="menu-toggle-btn" id="menuToggleBtn" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
+        <button type="button" class="menu-toggle-btn" id="menuToggleBtn" onclick="toggleMobileMenu()" aria-label="Toggle Menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
     </nav>
 
     <!-- মোবাইল মেনু ড্রয়ার -->
     <div class="mobile-menu-drawer" id="mobileMenuDrawer">
         <ul class="mobile-drawer-links">
-            <li><a href="#hero" id="mob-link-home" onclick="closeMobileMenu()">🏠 Home</a></li>
-            <li><a href="#services" id="mob-link-services" onclick="closeMobileMenu()">🛠️ Services</a></li>
-            <li><a href="#about" id="mob-link-about" onclick="closeMobileMenu()">🏪 About</a></li>
-            <li><a href="#feedback" id="mob-link-contact" onclick="closeMobileMenu()">✉️ Contact &amp; Feedback</a></li>
+            <li><a href="#hero" id="mob-link-home" onclick="closeMobileMenu()"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="#services" id="mob-link-services" onclick="closeMobileMenu()"><i class="fa-solid fa-screwdriver-wrench"></i> Services</a></li>
+            <li><a href="#about" id="mob-link-about" onclick="closeMobileMenu()"><i class="fa-solid fa-store"></i> About</a></li>
+            <li><a href="#feedback" id="mob-link-contact" onclick="closeMobileMenu()"><i class="fa-solid fa-envelope"></i> Contact &amp; Feedback</a></li>
         </ul>
         <div class="mobile-drawer-actions">
-            <button type="button" class="lang-btn" id="mobLangBtn" onclick="toggleLanguage()">🌐 বাংলা</button>
-            <button type="button" class="support-btn" id="mobSupportBtn" onclick="scrollToContact()">🎧 Get Support</button>
+            <button type="button" class="lang-btn" id="mobLangBtn" onclick="toggleLanguage()"><i class="fa-solid fa-globe"></i> বাংলা</button>
+            <button type="button" class="support-btn" id="mobSupportBtn" onclick="openCallModal()"><i class="fa-solid fa-headset"></i> Get Support</button>
         </div>
         <div class="mobile-drawer-info" id="mobDrawerInfo">
-            📍 Boro Deora, Fakir Market, In front of Jaban School, Tongi, Gazipur<br>
-            📞 01913-762340 | 01716-930490
+            Boro Deora, Fakir Market, In front of Jaban School, Tongi, Gazipur<br>
+            01913-762340 | 01716-930490
         </div>
     </div>
 
@@ -639,38 +732,7 @@
                 <p id="services-sub">Complete Electrical Solutions Under One Roof</p>
             </div>
 
-            <div class="services-grid" id="services-grid">
-                <div class="service-box">
-                    <div class="service-icon"><img src="smart-tv.png" alt="LED TV Repair"></div>
-                    <div class="service-name">LED TV Repair</div>
-                    <span class="service-arrow">›</span>
-                </div>
-                <div class="service-box">
-                    <div class="service-icon"><img src="fan.png" alt="Fan & Motor Repair"></div>
-                    <div class="service-name">Fan &amp; Motor Repair</div>
-                    <span class="service-arrow">›</span>
-                </div>
-                <div class="service-box">
-                    <div class="service-icon"><img src="Power-transformer.png" alt="IPS Sales & Servicing"></div>
-                    <div class="service-name">IPS Sales &amp; Servicing</div>
-                    <span class="service-arrow">›</span>
-                </div>
-                <div class="service-box">
-                    <div class="service-icon"><img src="home.png" alt="House Wiring Works"></div>
-                    <div class="service-name">House Wiring Works</div>
-                    <span class="service-arrow">›</span>
-                </div>
-                <div class="service-box">
-                    <div class="service-icon"><img src="cctv.png" alt="CC Camera Sales & Service"></div>
-                    <div class="service-name">CC Camera Sales &amp; Service</div>
-                    <span class="service-arrow">›</span>
-                </div>
-                <div class="service-box">
-                    <div class="service-icon"><img src="electric-motor.png" alt="Electrical Installation"></div>
-                    <div class="service-name">Electrical Installation</div>
-                    <span class="service-arrow">›</span>
-                </div>
-            </div>
+            <div class="services-grid" id="services-grid"></div>
         </section>
 
         <!-- অ্যাবাউট ও ফিচার সেকশন -->
@@ -687,24 +749,24 @@
                         <h3 id="about-heading">About <span>Rafiqul Electronics</span></h3>
                         <p id="about-desc">We are committed to providing high-quality electrical products and professional service. With years of experience, we ensure the best solution for your home and business.</p>
                     </div>
-                    <button type="button" class="learn-btn" id="learn-more-btn">Learn More →</button>
+                    <button type="button" class="learn-btn" id="learn-more-btn" onclick="scrollToContact()">Learn More <i class="fa-solid fa-arrow-right"></i></button>
                 </div>
 
                 <div class="features-panel">
                     <div class="feature-item">
-                        <div class="feature-icon">🛡️</div>
+                        <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
                         <div class="feature-label" id="feat-1">Trusted Service</div>
                     </div>
                     <div class="feature-item">
-                        <div class="feature-icon">⚡</div>
+                        <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
                         <div class="feature-label" id="feat-2">Fast Service</div>
                     </div>
                     <div class="feature-item">
-                        <div class="feature-icon">⚙️</div>
+                        <div class="feature-icon"><i class="fa-solid fa-gears"></i></div>
                         <div class="feature-label" id="feat-3">Expert Team</div>
                     </div>
                     <div class="feature-item">
-                        <div class="feature-icon">🎧</div>
+                        <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
                         <div class="feature-label" id="feat-4">24/7 Support</div>
                     </div>
                 </div>
@@ -747,30 +809,188 @@
         <div class="call-strip">
             <div>
                 <div class="call-text-small" id="call-label">Need Help? Call Us:</div>
-                <div class="call-numbers">📞 01913-762340 | 01716-930490</div>
+                <div class="call-numbers"><i class="fa-solid fa-phone"></i> 01913-762340 | 01716-930490</div>
             </div>
-            <button type="button" class="contact-pill-btn" id="contact-us-btn" onclick="scrollToContact()">Contact Us →</button>
+            <button type="button" class="contact-pill-btn" id="contact-us-btn" onclick="openCallModal()">Contact Us <i class="fa-solid fa-arrow-right"></i></button>
         </div>
     </footer>
 
     <!-- মোবাইল বটম নেভিগেশন -->
     <div class="mobile-bottom-nav">
-        <a href="#hero" id="mob-home">🏠<span>Home</span></a>
-        <a href="#services" id="mob-services">🛠️<span>Services</span></a>
-        <a href="tel:01913762340" id="mob-call">📞<span>Call Now</span></a>
+        <a href="#hero" id="mob-home"><i class="fa-solid fa-house"></i><span>Home</span></a>
+        <a href="#services" id="mob-services"><i class="fa-solid fa-screwdriver-wrench"></i><span>Services</span></a>
+        <a href="javascript:void(0)" onclick="openCallModal()" id="mob-call"><i class="fa-solid fa-phone"></i><span>Call Now</span></a>
+    </div>
+
+    <!-- সার্ভিস বিবরণ পপআপ মডাল -->
+    <div class="modal-backdrop" id="serviceModal" onclick="backdropClose(event, 'serviceModal')">
+        <div class="modal-card">
+            <button type="button" class="modal-close" onclick="closeModal('serviceModal')"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-title" id="modalServiceTitle"></div>
+            <div class="modal-categories" id="modalServiceCategories"></div>
+            <p class="modal-desc" id="modalServiceDesc"></p>
+            <button type="button" class="submit-btn" id="modalCallBtn" onclick="openCallModalFromService()">
+                <i class="fa-solid fa-phone"></i> Call Now
+            </button>
+        </div>
+    </div>
+
+    <!-- কল নম্বর সিলেকশন মডাল -->
+    <div class="modal-backdrop" id="callModal" onclick="backdropClose(event, 'callModal')">
+        <div class="modal-card">
+            <button type="button" class="modal-close" onclick="closeModal('callModal')"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-title" id="callModalTitle">Select a Number to Call</div>
+            <p class="modal-desc" id="callModalSub">Tap any number below to start a phone call:</p>
+            <div class="call-choice-list">
+                <a href="tel:01913762340" class="call-choice-btn">
+                    <span><i class="fa-solid fa-phone-volume"></i> 01913-762340</span>
+                    <span><i class="fa-solid fa-chevron-right"></i></span>
+                </a>
+                <a href="tel:01716930490" class="call-choice-btn">
+                    <span><i class="fa-solid fa-phone-volume"></i> 01716-930490</span>
+                    <span><i class="fa-solid fa-chevron-right"></i></span>
+                </a>
+            </div>
+        </div>
     </div>
 
     <script>
         let currentLang = 'en';
 
+        const servicesContent = {
+            en: [
+                {
+                    icon: 'smart-tv.png',
+                    name: 'LED TV Repair',
+                    categories: ['Display & Backlight', 'Circuit & Main Board', 'Parts Repair', 'New LED TV Sales'],
+                    desc: 'We repair LED and Smart TV display/backlight issues, replace or fix circuits and boards, and repair essential parts. Quality new TVs are also available. Call 01913-762340 or 01716-930490 for service or new TVs.'
+                },
+                {
+                    icon: 'fan.png',
+                    name: 'Fan, Motor & Machinery',
+                    categories: ['Fan Coil & Capacitor', 'Water Pump & Motor', 'Garments & Machinery'],
+                    desc: 'We handle fan coil rewinding, capacitor and bearing replacement, water pump motor repair, and electrical/mechanical servicing for garments and industrial machinery.'
+                },
+                {
+                    icon: 'Power-transformer.png',
+                    name: 'IPS Sales & Servicing',
+                    categories: ['New IPS Manufacturing', 'Old IPS Repair', 'Battery & Servicing'],
+                    desc: 'We build and sell reliable new IPS units according to your load needs, and provide complete repair, inverter fixing, and servicing for existing IPS systems.'
+                },
+                {
+                    icon: 'home.png',
+                    name: 'House Wiring & Supplies',
+                    categories: ['Full & Cornice Wiring', 'Switch, Socket & Goods', 'Home Service'],
+                    desc: 'Complete home and commercial wiring, cornice lighting wiring, and doorstep home service. Switches, sockets, and essential electrical accessories are available.'
+                },
+                {
+                    icon: 'cctv.png',
+                    name: 'CC Camera Sales & Service',
+                    categories: ['New CCTV Setup', 'Old Camera Repair', 'DVR/NVR & Cabling'],
+                    desc: 'Installation and setup of new CCTV cameras for homes, shops, and offices, along with fast repair and servicing of existing cameras and wiring.'
+                },
+                {
+                    icon: 'electric-motor.png',
+                    name: 'Electrical Installation',
+                    categories: ['DB Board & Breakers', 'Power Connection', 'Equipment Fitting'],
+                    desc: 'Safe and accurate installation of distribution boards, circuit breakers, heavy load connections, and electrical equipment.'
+                }
+            ],
+            bn: [
+                {
+                    icon: 'smart-tv.png',
+                    name: 'এলইডি টিভি মেরামত ও বিক্রয়',
+                    categories: ['ডিসপ্লে ও ব্যাকলাইট', 'সার্কিট ও মেইন বোর্ড', 'পার্টস মেরামত', 'নতুন টিভি বিক্রয়'],
+                    desc: 'এলইডি ও স্মার্ট টিভির ব্যাকলাইট পরিবর্তন, সার্কিট ও বোর্ড মেরামত এবং প্রয়োজনীয় যন্ত্রাংশ ঠিক করা হয়। পাশাপাশি নতুন টিভিও বিক্রয় করা হয়। যোগাযোগ করুন: 01913-762340 বা 01716-930490।'
+                },
+                {
+                    icon: 'fan.png',
+                    name: 'ফ্যান, মোটর ও মেশিনারি সার্ভিস',
+                    categories: ['ফ্যান কয়েল ও ক্যাপাসিটর', 'পাম্প ও মোটর মেরামত', 'গার্মেন্টস ও মেশিনারি'],
+                    desc: 'ফ্যানের কয়েল বাঁধা, ক্যাপাসিটর বদলানো এবং পাম্প মোটর মেরামতের পাশাপাশি গার্মেন্টস ও বিভিন্ন মেশিনারির সার্ভিসিং করা হয়।'
+                },
+                {
+                    icon: 'Power-transformer.png',
+                    name: 'আইপিএস তৈরি, বিক্রয় ও সার্ভিসিং',
+                    categories: ['নতুন আইপিএস তৈরি ও বিক্রয়', 'পুরাতন আইপিএস মেরামত', 'সার্ভিসিং'],
+                    desc: 'প্রয়োজন অনুযায়ী নতুন আইপিএস তৈরি ও বিক্রয় করা হয়। পুরাতন আইপিএস মেরামত, ঠিক করে দেওয়া ও নিয়মিত সার্ভিসিংয়ের কাজ করা হয়।'
+                },
+                {
+                    icon: 'home.png',
+                    name: 'হাউজ ওয়্যারিং ও মালামাল',
+                    categories: ['ফুল ও কার্নিশ ওয়্যারিং', 'সুইচ, সকেট ও সামগ্রী', 'হোম সার্ভিস'],
+                    desc: 'বাসাবাড়ির সম্পূর্ণ ওয়্যারিং, কার্নিশের ইলেকট্রিক কাজ ও হোম সার্ভিস দেওয়া হয়। এখানে সুইচ, সকেটসহ প্রয়োজনীয় সব ইলেকট্রিক্যাল মালামাল পাওয়া যায়।'
+                },
+                {
+                    icon: 'cctv.png',
+                    name: 'সিসি ক্যামেরা বিক্রয় ও মেরামত',
+                    categories: ['নতুন ক্যামেরা লাগানো', 'পুরাতন ক্যামেরা রিপেয়ার', 'হোম ও অফিস সার্ভিস'],
+                    desc: 'নতুন সিসি ক্যামেরা লাগানো ও সেটআপ করা হয় এবং পুরাতন ক্যামেরার মেরামত ও হোম সার্ভিস দেওয়া হয়।'
+                },
+                {
+                    icon: 'electric-motor.png',
+                    name: 'ইলেকট্রিক্যাল ইনস্টলেশন',
+                    categories: ['ব্রেকার ও ডিবি বোর্ড', 'পাওয়ার সংযোগ', 'যন্ত্রাংশ স্থাপন'],
+                    desc: 'নিরাপদ ও নির্ভুলভাবে বিভিন্ন ইলেকট্রিক্যাল যন্ত্রাংশ, ব্রেকার এবং পাওয়ার সংযোগ স্থাপন করা হয়।'
+                }
+            ]
+        };
+
+        function renderServicesGrid() {
+            const list = servicesContent[currentLang];
+            document.getElementById('services-grid').innerHTML = list.map((item, idx) => `
+                <div class="service-box" onclick="openServiceModal(${idx})">
+                    <div class="service-icon"><img src="${item.icon}" alt="${item.name}"></div>
+                    <div class="service-name">${item.name}</div>
+                    <span class="service-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+                </div>
+            `).join('');
+        }
+
+        function openServiceModal(index) {
+            const item = servicesContent[currentLang][index];
+            document.getElementById('modalServiceTitle').innerText = item.name;
+            document.getElementById('modalServiceCategories').innerHTML = item.categories
+                .map(cat => `<span class="cat-chip">${cat}</span>`).join('');
+            document.getElementById('modalServiceDesc').innerText = item.desc;
+            document.getElementById('modalCallBtn').innerHTML = currentLang === 'bn'
+                ? '<i class="fa-solid fa-phone"></i> নম্বর বেছে কল করুন'
+                : '<i class="fa-solid fa-phone"></i> Call Now';
+            document.getElementById('serviceModal').classList.add('active');
+        }
+
+        function openCallModal() {
+            closeMobileMenu();
+            document.getElementById('callModalTitle').innerText = currentLang === 'bn'
+                ? 'কল করার নম্বর বেছে নিন'
+                : 'Select a Number to Call';
+            document.getElementById('callModalSub').innerText = currentLang === 'bn'
+                ? 'যেকোনো একটি নম্বরে চাপ দিলে সরাসরি কল যাবে:'
+                : 'Tap any number below to start a phone call:';
+            document.getElementById('callModal').classList.add('active');
+        }
+
+        function openCallModalFromService() {
+            closeModal('serviceModal');
+            openCallModal();
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        function backdropClose(event, id) {
+            if (event.target.id === id) {
+                closeModal(id);
+            }
+        }
+
         function toggleMobileMenu() {
-            const drawer = document.getElementById('mobileMenuDrawer');
-            drawer.classList.toggle('open');
+            document.getElementById('mobileMenuDrawer').classList.toggle('open');
         }
 
         function closeMobileMenu() {
-            const drawer = document.getElementById('mobileMenuDrawer');
-            drawer.classList.remove('open');
+            document.getElementById('mobileMenuDrawer').classList.remove('open');
         }
 
         function scrollToContact() {
@@ -783,17 +1003,17 @@
 
         function toggleLanguage() {
             const isEn = currentLang === 'en';
+            currentLang = isEn ? 'bn' : 'en';
 
             document.getElementById('page-title').innerText = isEn ? 'রফিকুল ইলেকট্রনিক্স' : 'Rafiqul Electronics';
             document.getElementById('hero-banner').src = isEn ? 'banner-bn.png' : 'banner-en.png';
 
-            document.getElementById('top-address').innerText = isEn
-                ? '📍 বড় দেওরা, ফকির মার্কেট, জাবান স্কুলের সামনে, টঙ্গী, গাজীপুর'
-                : '📍 Boro Deora, Fakir Market, In front of Jaban School, Tongi, Gazipur';
+            document.getElementById('top-address').innerHTML = isEn
+                ? '<i class="fa-solid fa-location-dot"></i> বড় দেওরা, ফকির মার্কেট, জাবান স্কুলের সামনে, টঙ্গী, গাজীপুর'
+                : '<i class="fa-solid fa-location-dot"></i> Boro Deora, Fakir Market, In front of Jaban School, Tongi, Gazipur';
 
-            document.getElementById('top-contact').innerText = isEn
-                ? '✉️ mdrofiqulelectroncs@gmail.com  |  📞 01913-762340 | 01716-930490'
-                : '✉️ mdrofiqulelectroncs@gmail.com  |  📞 01913-762340 | 01716-930490';
+            document.getElementById('top-contact').innerHTML =
+                '<i class="fa-solid fa-envelope"></i> mdrofiqulelectroncs@gmail.com &nbsp;|&nbsp; <i class="fa-solid fa-phone"></i> 01913-762340 | 01716-930490';
 
             document.getElementById('brand-name').innerHTML = isEn
                 ? 'রফিকুল <span>ইলেকট্রনিক্স</span>'
@@ -802,24 +1022,43 @@
                 ? 'আপনার জীবনের শক্তি'
                 : 'POWERING YOUR LIFE';
 
-            document.getElementById('nav-home').innerText = isEn ? '🏠 হোম' : '🏠 Home';
+            document.getElementById('nav-home').innerHTML = isEn
+                ? '<i class="fa-solid fa-house"></i> হোম'
+                : '<i class="fa-solid fa-house"></i> Home';
             document.getElementById('nav-services').innerText = isEn ? 'সেবাসমূহ' : 'Services';
             document.getElementById('nav-about').innerText = isEn ? 'পরিচিতি' : 'About';
             document.getElementById('nav-contact').innerText = isEn ? 'যোগাযোগ' : 'Contact';
 
-            document.getElementById('langToggleBtn').innerText = isEn ? '🌐 English' : '🌐 বাংলা';
-            document.getElementById('mobLangBtn').innerText = isEn ? '🌐 English' : '🌐 বাংলা';
-            document.getElementById('support-btn').innerText = isEn ? '🎧 সাপোর্ট নিন' : '🎧 Get Support';
-            document.getElementById('mobSupportBtn').innerText = isEn ? '🎧 সাপোর্ট নিন' : '🎧 Get Support';
+            document.getElementById('langToggleBtn').innerHTML = isEn
+                ? '<i class="fa-solid fa-globe"></i> English'
+                : '<i class="fa-solid fa-globe"></i> বাংলা';
+            document.getElementById('mobLangBtn').innerHTML = isEn
+                ? '<i class="fa-solid fa-globe"></i> English'
+                : '<i class="fa-solid fa-globe"></i> বাংলা';
 
-            document.getElementById('mob-link-home').innerText = isEn ? '🏠 হোম' : '🏠 Home';
-            document.getElementById('mob-link-services').innerText = isEn ? '🛠️ সেবাসমূহ' : '🛠️ Services';
-            document.getElementById('mob-link-about').innerText = isEn ? '🏪 পরিচিতি' : '🏪 About';
-            document.getElementById('mob-link-contact').innerText = isEn ? '✉️ যোগাযোগ ও মতামত' : '✉️ Contact & Feedback';
+            document.getElementById('support-btn').innerHTML = isEn
+                ? '<i class="fa-solid fa-headset"></i> সাপোর্ট নিন'
+                : '<i class="fa-solid fa-headset"></i> Get Support';
+            document.getElementById('mobSupportBtn').innerHTML = isEn
+                ? '<i class="fa-solid fa-headset"></i> সাপোর্ট নিন'
+                : '<i class="fa-solid fa-headset"></i> Get Support';
+
+            document.getElementById('mob-link-home').innerHTML = isEn
+                ? '<i class="fa-solid fa-house"></i> হোম'
+                : '<i class="fa-solid fa-house"></i> Home';
+            document.getElementById('mob-link-services').innerHTML = isEn
+                ? '<i class="fa-solid fa-screwdriver-wrench"></i> সেবাসমূহ'
+                : '<i class="fa-solid fa-screwdriver-wrench"></i> Services';
+            document.getElementById('mob-link-about').innerHTML = isEn
+                ? '<i class="fa-solid fa-store"></i> পরিচিতি'
+                : '<i class="fa-solid fa-store"></i> About';
+            document.getElementById('mob-link-contact').innerHTML = isEn
+                ? '<i class="fa-solid fa-envelope"></i> যোগাযোগ ও মতামত'
+                : '<i class="fa-solid fa-envelope"></i> Contact & Feedback';
 
             document.getElementById('mobDrawerInfo').innerHTML = isEn
-                ? '📍 বড় দেওরা, ফকির মার্কেট, জাবান স্কুলের সামনে, টঙ্গী, গাজীপুর<br>📞 01913-762340 | 01716-930490'
-                : '📍 Boro Deora, Fakir Market, In front of Jaban School, Tongi, Gazipur<br>📞 01913-762340 | 01716-930490';
+                ? 'বড় দেওরা, ফকির মার্কেট, জাবান স্কুলের সামনে, টঙ্গী, গাজীপুর<br>01913-762340 | 01716-930490'
+                : 'Boro Deora, Fakir Market, In front of Jaban School, Tongi, Gazipur<br>01913-762340 | 01716-930490';
 
             document.getElementById('services-heading').innerHTML = isEn
                 ? 'আমাদের <span>সেবাসমূহ</span>'
@@ -828,31 +1067,7 @@
                 ? 'সব ধরনের ইলেকট্রিক্যাল সমাধান একই ছাদের নিচে'
                 : 'Complete Electrical Solutions Under One Roof';
 
-            const servicesData = isEn
-                ? [
-                    ['smart-tv.png', 'এলইডি টিভি মেরামত'],
-                    ['fan.png', 'ফ্যান ও মোটর মেরামত'],
-                    ['Power-transformer.png', 'IPS বিক্রয় ও সার্ভিসিং'],
-                    ['home.png', 'হাউজ ওয়ারিং-এর কাজ'],
-                    ['cctv.png', 'CC Camera বিক্রয় ও সার্ভিসিং'],
-                    ['electric-motor.png', 'ইলেকট্রিক্যাল ইনস্টলেশন']
-                ]
-                : [
-                    ['smart-tv.png', 'LED TV Repair'],
-                    ['fan.png', 'Fan & Motor Repair'],
-                    ['Power-transformer.png', 'IPS Sales & Servicing'],
-                    ['home.png', 'House Wiring Works'],
-                    ['cctv.png', 'CC Camera Sales & Service'],
-                    ['electric-motor.png', 'Electrical Installation']
-                ];
-
-            document.getElementById('services-grid').innerHTML = servicesData.map(item => `
-                <div class="service-box">
-                    <div class="service-icon"><img src="${item[0]}" alt="${item[1]}"></div>
-                    <div class="service-name">${item[1]}</div>
-                    <span class="service-arrow">›</span>
-                </div>
-            `).join('');
+            renderServicesGrid();
 
             document.getElementById('store-card-title').innerText = isEn ? 'রফিকুল ইলেকট্রনিক্স' : 'Rafiqul Electronics';
             document.getElementById('store-card-desc').innerText = isEn
@@ -865,7 +1080,9 @@
             document.getElementById('about-desc').innerText = isEn
                 ? 'আমরা মানসম্মত ইলেকট্রিক্যাল পণ্য ও পেশাদার সেবা দিতে প্রতিশ্রুতিবদ্ধ। দীর্ঘ অভিজ্ঞতা নিয়ে আমরা আপনার ঘর ও ব্যবসার সেরা সমাধান নিশ্চিত করি।'
                 : 'We are committed to providing high-quality electrical products and professional service. With years of experience, we ensure the best solution for your home and business.';
-            document.getElementById('learn-more-btn').innerText = isEn ? 'বিস্তারিত জানুন →' : 'Learn More →';
+            document.getElementById('learn-more-btn').innerHTML = isEn
+                ? 'বিস্তারিত জানুন <i class="fa-solid fa-arrow-right"></i>'
+                : 'Learn More <i class="fa-solid fa-arrow-right"></i>';
 
             document.getElementById('feat-1').innerText = isEn ? 'বিশ্বস্ত সেবা' : 'Trusted Service';
             document.getElementById('feat-2').innerText = isEn ? 'দ্রুত সার্ভিস' : 'Fast Service';
@@ -881,13 +1098,19 @@
             document.getElementById('stat-2').innerText = isEn ? 'বছরের অভিজ্ঞতা' : 'Years Experience';
             document.getElementById('stat-3').innerText = isEn ? 'সন্তুষ্টি' : 'Satisfaction';
             document.getElementById('call-label').innerText = isEn ? 'সহায়তা লাগবে? কল করুন:' : 'Need Help? Call Us:';
-            document.getElementById('contact-us-btn').innerText = isEn ? 'যোগাযোগ করুন →' : 'Contact Us →';
+            document.getElementById('contact-us-btn').innerHTML = isEn
+                ? 'যোগাযোগ করুন <i class="fa-solid fa-arrow-right"></i>'
+                : 'Contact Us <i class="fa-solid fa-arrow-right"></i>';
 
-            document.getElementById('mob-home').innerHTML = isEn ? '🏠<span>হোম</span>' : '🏠<span>Home</span>';
-            document.getElementById('mob-services').innerHTML = isEn ? '🛠️<span>সেবাসমূহ</span>' : '🛠️<span>Services</span>';
-            document.getElementById('mob-call').innerHTML = isEn ? '📞<span>কল করুন</span>' : '📞<span>Call Now</span>';
-
-            currentLang = isEn ? 'bn' : 'en';
+            document.getElementById('mob-home').innerHTML = isEn
+                ? '<i class="fa-solid fa-house"></i><span>হোম</span>'
+                : '<i class="fa-solid fa-house"></i><span>Home</span>';
+            document.getElementById('mob-services').innerHTML = isEn
+                ? '<i class="fa-solid fa-screwdriver-wrench"></i><span>সেবাসমূহ</span>'
+                : '<i class="fa-solid fa-screwdriver-wrench"></i><span>Services</span>';
+            document.getElementById('mob-call').innerHTML = isEn
+                ? '<i class="fa-solid fa-phone"></i><span>কল করুন</span>'
+                : '<i class="fa-solid fa-phone"></i><span>Call Now</span>';
         }
 
         function saveReviewLocally() {
@@ -900,6 +1123,7 @@
         }
 
         window.onload = function () {
+            renderServicesGrid();
             const reviews = JSON.parse(localStorage.getItem('shopReviews') || '[]');
             if (reviews.length > 0) {
                 const container = document.getElementById('reviewsContainer');
